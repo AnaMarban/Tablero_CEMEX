@@ -47,7 +47,7 @@ nav.crumbs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block
 nav.crumbs button{border-radius:999px;padding:5px 12px;font-size:14px}
 nav.crumbs #btnHome{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;padding:6px 14px 6px 10px}
 nav.crumbs #btnHome:hover{background:var(--brand-2)}
-nav.crumbs .clogo{width:34px;height:34px;border-radius:50%;display:block}
+nav.crumbs .clogo{width:34px;height:34px;border-radius:4px;object-fit:contain;display:block}
 nav.crumbs .corte{text-align:right;font-size:13px}
 nav.crumbs{flex-wrap:wrap}
 /* filtros de opción múltiple */
@@ -101,7 +101,7 @@ nav.mainnav button[aria-current="page"]{color:var(--brand);font-weight:700;borde
 .mcard:hover{border-color:var(--brand);box-shadow:0 6px 18px rgb(11 45 143 / .16);background:var(--panel)}
 .cimg{aspect-ratio:16/6.4;background:linear-gradient(135deg,#dbe3f4,#f3f6fc);display:grid;place-items:center;position:relative;overflow:hidden;color:var(--brand)}
 .cimg img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cimg img.lg{width:62px;height:62px;border-radius:50%}
+.cimg img.lg{width:calc(100% - 24px);height:calc(100% - 24px);border-radius:4px;object-fit:contain}
 .mcard .cimg{aspect-ratio:16/5.6}
 .cimg .badge{position:absolute;top:10px;right:10px}
 .mcard .cb{display:grid;gap:2px;padding:9px 14px 11px;align-content:start}
@@ -141,8 +141,8 @@ nav.mainnav button[aria-current="page"]{color:var(--brand);font-weight:700;borde
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .tile{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;text-align:left;padding:16px;border-radius:12px;border:1px solid var(--line);border-top:4px solid var(--brand);background:var(--panel);min-height:150px;width:100%;box-shadow:0 1px 3px rgb(11 45 143 / .08)}
 .tile .tbody{display:grid;gap:10px;align-content:start;min-width:0}
-.tile .tlogo{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);overflow:hidden}
-.tile .tlogo img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .tlogo{width:84px;height:84px;border-radius:4px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);overflow:hidden}
+.tile .tlogo img{width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;display:block}
 .tile:hover{border-color:var(--brand);background:#f4f7fe}
 .tile .tn{font-family:var(--font-d);font-size:20px;font-weight:600;color:var(--brand)}
 .tile .td{font-size:13px;color:var(--fg-3)}
@@ -979,7 +979,7 @@ function homeDocs(){
         <li>Revisa el resumen (equipos, muestras nuevas, duplicados) y presiona <b>Actualizar historial</b>.</li>
       </ol>
       <span class="sub">${S.nube?"Este sitio tiene historial compartido: lo que se guarda lo ven todos los que tienen la página abierta (en menos de un minuto). Para guardar se pide la clave de edición.":"Abierta como archivo, la página guarda el historial en el navegador de esta computadora."}</span></div>
-    <div class="dgrid">${MODS.map(m=>{const L=m.labels||LBL_DEF,T=m.stn||STN_DEF;return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${MODLOGOS[m.id]?`<img src="${MODLOGOS[m.id]}" alt="" style="width:40px;height:40px;border-radius:50%">`:""}<div><b style="font-size:17px;color:var(--brand)">${esc(m.name)}</b><div class="sub">${esc(m.grp)} · ${esc(m.sub||m.desc)}</div></div></div>
+    <div class="dgrid">${MODS.map(m=>{const L=m.labels||LBL_DEF,T=m.stn||STN_DEF;return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${MODLOGOS[m.id]?`<img src="${MODLOGOS[m.id]}" alt="" style="width:40px;height:40px;border-radius:4px;object-fit:contain">`:""}<div><b style="font-size:17px;color:var(--brand)">${esc(m.name)}</b><div class="sub">${esc(m.grp)} · ${esc(m.sub||m.desc)}</div></div></div>
       <dl><dt>Fuente</dt><dd>${esc(fuente(m))}</dd>
       <dt>Estatus</dt><dd>${["P1","P2","DL"].map(k=>`<span class="pill ${k}">${esc(L[k])}</span> ${esc((T[k].split("·")[1]||"").trim())}`).join("<br>")}</dd>
       <dt>Vencida</dt><dd>Sin prueba en más de ${durTxt(periodo(m.id))}${(PERIODOS[m.id]||{}).ok?"":" (por confirmar)"}</dd></dl></div>`}).join("")}</div>`;
