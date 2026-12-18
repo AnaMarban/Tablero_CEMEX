@@ -896,7 +896,8 @@ const modStats=m=>{const st=S.store[m.id],E=[...st.eq.values()].filter(e=>e.acti
 function renderHome(){({inicio:homeInicio,hist:homeHist,venc:homeVenc,docs:homeDocs})[S.hv]()}
 function homeInicio(){
   const per=new Date().toLocaleDateString("es-MX",{month:"long",year:"numeric"});
-  const cards=MODS.filter(m=>!S.hg||m.grp===S.hg).map(m=>{const {st,c}=modStats(m);const L=m.labels||LBL_DEF;
+  const ordenGrupo={"Eléctrico":0,"Mecánico":1};
+  const cards=MODS.filter(m=>!S.hg||m.grp===S.hg).sort((a,b)=>(ordenGrupo[a.grp]??2)-(ordenGrupo[b.grp]??2)).map(m=>{const {st,c}=modStats(m);const L=m.labels||LBL_DEF;
     const badge=!st.eq.size?`<span class="pill badge" style="background:#fff;color:var(--fg-2)">Sin datos</span>`:c.P1?`<span class="pill P1 badge">${c.P1} ${esc(L.P1)}</span>`:"";
     return `<button type="button" class="mcard" data-m="${m.id}">${imgBox(m.id,badge)}<span class="cb"><span class="eyebrow">${esc(m.grp)}</span>
       <span class="cn">${esc(m.name)}</span><span class="cs">${esc(m.sub||m.desc)}</span>${vLine(m)}</span></button>`}).join("");
